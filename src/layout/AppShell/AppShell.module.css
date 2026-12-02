@@ -11,6 +11,10 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  /* Red de seguridad: si una tarjeta o texto desborda, se recorta aquí en vez
+     de ensanchar la página (en móvil eso hace que el navegador aleje la vista
+     y la barra inferior se vea "con zoom"). clip no rompe el header sticky. */
+  overflow-x: clip;
 }
 
 @media (min-width: 768px) {

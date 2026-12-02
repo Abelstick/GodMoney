@@ -7,6 +7,7 @@
   flex-direction: column;
   gap: var(--space-3);
   box-shadow: var(--shadow-card);
+  min-width: 0;
 }
 
 .top {
@@ -62,6 +63,7 @@
   letter-spacing: var(--tracking-tight);
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
+  overflow-wrap: break-word;
 }
 
 .trend {

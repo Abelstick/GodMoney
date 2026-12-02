@@ -15,16 +15,17 @@
 .meta  { font-size: 0.85rem; color: var(--color-text-muted); }
 
 .figures {
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3); margin: 0;
 }
 
+.figure { min-width: 0; }
 .figure dt { font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 2px; }
-.figure dd { margin: 0; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text-primary); }
+.figure dd { margin: 0; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text-primary); overflow-wrap: break-word; }
 
 .positive { color: var(--color-success) !important; }
 .negative { color: var(--color-danger) !important; }
 
 @media (max-width: 480px) {
-  .figures { grid-template-columns: 1fr; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
 }
