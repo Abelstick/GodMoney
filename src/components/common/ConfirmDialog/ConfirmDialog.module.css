@@ -19,5 +19,5 @@
 
 /* Móvil (bottom sheet): dos botones del mismo ancho, fáciles de alcanzar */
 @media (max-width: 767px) {
-  .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }

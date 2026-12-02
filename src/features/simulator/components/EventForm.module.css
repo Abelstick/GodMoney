@@ -1,7 +1,7 @@
 .form { display: flex; flex-direction: column; gap: var(--space-4); }
 
-.row2 { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
-@media (min-width: 480px) { .row2 { grid-template-columns: 1fr 1fr; } }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 480px) { .row2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 .legend {
   display: block;

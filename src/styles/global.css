@@ -217,6 +217,61 @@ html { scrollbar-color: var(--color-border-strong) transparent; scrollbar-width:
     background: var(--color-border-strong);
   }
   .mantine-Modal-header { padding-top: var(--space-3); }
+
+  /* Ningún hijo del sheet puede ensancharlo: si algo no cabe se recorta en
+     vez de empujar todo el formulario hacia un lado (scroll horizontal). */
+  .mantine-Modal-content:not([data-full-screen]),
+  .mantine-Drawer-content {
+    overflow-x: hidden;
+  }
+  .mantine-Modal-body,
+  .mantine-Drawer-body {
+    min-width: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Campos de fecha/hora nativos: en Android (Chrome y Samsung Internet) traen
+   un ancho mínimo intrínseco y centran el texto, así que desbordan el
+   formulario en pantallas estrechas y se ven "movidos". */
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"] {
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+@media (pointer: coarse) {
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+  }
+}
+input::-webkit-date-and-time-value { text-align: left; }
+
+/* Los campos de Mantine dentro de flex/grid pueden encogerse. */
+.mantine-InputWrapper-root,
+.mantine-Input-wrapper { min-width: 0; }
+
+/* Selects nativos con opciones largas (p. ej. "Cuenta (S/ 1,234.00)"):
+   que corten con puntos suspensivos en vez de forzar ancho. */
+.mantine-NativeSelect-input {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* Chips con textos largos (categorías): nunca más anchos que su contenedor. */
+.mantine-Chip-root { max-width: 100%; }
+.mantine-Chip-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mantine-Popover-dropdown,
