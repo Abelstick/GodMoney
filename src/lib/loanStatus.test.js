@@ -1,5 +1,16 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { getLoanDisplayStatus } from './loanStatus'
+import { getLoanDisplayStatus, summarizeLoans } from './loanStatus'
+
+describe('summarizeLoans', () => {
+  it('suma saldo pendiente solo de préstamos no pagados ni perdonados', () => {
+    const result = summarizeLoans([
+      { status: 'ACTIVE', due_date: '2099-01-01', principal_amount: 1000, remaining_principal: 400, remaining_interest: 50 },
+      { status: 'PAID', due_date: '2020-01-01', principal_amount: 300, remaining_principal: 0, remaining_interest: 0 },
+      { status: 'CANCELLED', due_date: '2020-01-01', principal_amount: 200, remaining_principal: 200, remaining_interest: 0 },
+    ])
+    expect(result).toEqual({ count: 3, pendingCount: 1, paidCount: 1, pending: 450, paid: 900, original: 1500 })
+  })
+})
 
 const loan = (patch = {}) => ({
   status: 'ACTIVE', due_date: '2027-06-30', remaining_principal: 500, ...patch,

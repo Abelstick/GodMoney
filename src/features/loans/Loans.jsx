@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/common/Skeleton/Skeleton'
 import { getEffectiveLoanStatus, getLoanDisplayStatus, LOAN_TYPE } from '@/lib/loanStatus'
 import { LoanSummary } from './components/LoanSummary'
 import { LoanAlerts } from './components/LoanAlerts'
+import { LoanResultsSummary } from './components/LoanResultsSummary'
 import { LoanCard } from './components/LoanCard'
 import { LoanForm } from './components/LoanForm'
 import { LoanDetail } from './components/LoanDetail'
@@ -24,7 +25,8 @@ const TABS = [
 // Filtros por estado visible (getLoanDisplayStatus): al día / por vencer / vencido.
 const FILTERS = [
   { value: 'all',     label: 'Todos'      },
-  { value: 'ok',      label: 'Al día'     },
+  { value: 'PENDING', label: 'Pendientes' },
+  { value: 'ok',     label: 'Al día'     },
   { value: 'warning', label: 'Por vencer' },
   { value: 'danger',  label: 'Vencidos'   },
   { value: 'PAID',    label: 'Pagados'    },
@@ -35,6 +37,7 @@ function matchesFilter(loan, nextInstallment, filter) {
   const status = getEffectiveLoanStatus(loan)
   if (filter === 'PAID') return status === 'PAID'
   if (status === 'PAID' || status === 'CANCELLED') return false
+  if (filter === 'PENDING') return true
   return getLoanDisplayStatus(loan, nextInstallment).tone === filter
 }
 
@@ -144,7 +147,10 @@ export function Loans() {
             <Skeleton className={styles.cardSkeleton} />
           </div>
         </div>
-      ) : filtered.length === 0 ? (
+      ) : (
+        <>
+      {filtered.length > 0 && <LoanResultsSummary loans={filtered} type={tab} search={search} />}
+      {filtered.length === 0 ? (
         <EmptyState
           icon={tab === LOAN_TYPE.LENT ? <IconHeartHandshake size={32} stroke={1.5} /> : <IconFileText size={32} stroke={1.5} />}
           title={statusFilter !== 'all' || search
@@ -169,6 +175,8 @@ export function Loans() {
             />
           ))}
         </div>
+      )}
+        </>
       )}
 
       <Modal isOpen={createOpen} onClose={() => setCreateOpen(false)} title="Nuevo préstamo">

@@ -123,6 +123,34 @@ export function getNextInstallment(installments = []) {
 }
 
 /**
+ * Totales de una lista de préstamos (p. ej. el resultado de una búsqueda):
+ * - pending: saldo vivo (capital + interés) de los que no están pagados ni perdonados.
+ * - paid: capital ya devuelto/pagado, de todos los préstamos.
+ * - original: capital prestado en total.
+ */
+export function summarizeLoans(loans = []) {
+  let pending = 0
+  let paid = 0
+  let original = 0
+  let pendingCount = 0
+  let paidCount = 0
+  for (const l of loans) {
+    const status = getEffectiveLoanStatus(l)
+    original += toCents(l.principal_amount)
+    paid += toCents(l.principal_amount) - toCents(l.remaining_principal)
+    if (status === LOAN_STATUS.PAID) paidCount += 1
+    else if (status !== LOAN_STATUS.CANCELLED) {
+      pending += toCents(l.remaining_principal) + toCents(l.remaining_interest)
+      pendingCount += 1
+    }
+  }
+  return {
+    count: loans.length, pendingCount, paidCount,
+    pending: pending / 100, paid: paid / 100, original: original / 100,
+  }
+}
+
+/**
  * Cuánto cambiaría el saldo de una cuenta si todos sus préstamos ACTIVOS
  * se liquidaran hoy: lo que te deben (LENT) suma, lo que debes (BORROWED)
  * resta. Se usa para mostrar el "monto potencial" de un objetivo vinculado
